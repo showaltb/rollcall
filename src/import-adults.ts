@@ -145,7 +145,12 @@ function parseAdultData(
 }
 
 async function main(): Promise<void> {
-  const csvPath = resolve(process.cwd(), "SYT_Nolachuckey_02.csv")
+  const filename = process.argv[2]
+  if (!filename) {
+    throw new Error("Usage: tsx src/import-adults.ts <csv-filename>")
+  }
+
+  const csvPath = resolve(process.cwd(), filename)
   const rows = parseCsvRows(readFileSync(csvPath, "utf8"))
 
   const headerIndex = rows.findIndex((row) => {
