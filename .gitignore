@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.env
+nolachuckey.db
+SYT_Nolachuckey_02.csv

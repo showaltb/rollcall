@@ -1,0 +1,73 @@
+generator client {
+	provider = "prisma-client-js"
+}
+
+datasource db {
+	provider = "sqlite"
+}
+
+model Adult {
+	memberid                String          @id
+	district                String?
+	unittype                String?
+	unitnumber              String?
+	genderaccepted          String?
+	chartedorganization     String?
+	firstname               String?
+	middlename              String?
+	lastname                String?
+	isyptcurrent2           String?
+	yptexpirationdatec      String?
+	y01coursecode           String?
+	y01completiondatec      String?
+	y01expirationdatec      String?
+	streetaddress           String?
+	city                    String?
+	statecode               String?
+	zip                     String?
+	emailaddress            String?
+	phonenumber             String?
+	registrationdatec       String?
+	cregistrationexpirydate String?
+	stronlinecourses        String?
+	adultPositions          AdultPosition[]
+
+	@@map("adults")
+}
+
+model Position {
+	id                  Int                   @id @default(autoincrement())
+	name                String                @unique
+	adultPositions      AdultPosition[]
+	mailingListPositions MailingListPosition[]
+
+	@@map("positions")
+}
+
+model AdultPosition {
+	memberid    String
+	position_id Int
+	adult       Adult    @relation(fields: [memberid], references: [memberid], onDelete: Cascade, onUpdate: Cascade)
+	position    Position @relation(fields: [position_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+	@@id([memberid, position_id])
+	@@map("adult_positions")
+}
+
+model MailingList {
+	id                  Int                   @id @default(autoincrement())
+	name                String
+	mailingListPositions MailingListPosition[]
+
+	@@map("mailing_lists")
+}
+
+model MailingListPosition {
+	mailing_list_id Int
+	position_id     Int
+	mailingList     MailingList @relation(fields: [mailing_list_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+	position        Position    @relation(fields: [position_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+	@@id([mailing_list_id, position_id])
+	@@map("mailing_list_positions")
+}

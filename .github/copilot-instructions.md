@@ -1,0 +1,29 @@
+# Project Conventions
+
+- use pnpm as package manager
+- Write all new scripts in TypeScript (.ts) by default, unless otherwise specified
+- Assume all scripts are executed directly with `tsx`
+- Use Biome for linting and formatting
+- Run `pnpm lint` to check for linting issues
+- Run `pnpm format` to automatically format code
+- Use `biome check .` to manually check for linting issues
+- Use `biome format --write .` to manually format code
+- Always run `pnpm lint` and `pnpm format` before committing changes
+- Prefer using `biome check .` and `biome format --write .` for manual checks and formatting
+- Always ensure your code passes both `pnpm lint` and `pnpm format` before pushing changes
+- Prefer using `biome check .` and `biome format --write .` for manual verification before committing changes
+- Always ensure your code is formatted and linted before opening a pull request
+- Use `biome check .` and `biome format --write .` to verify code quality before submitting a pull request
+- Always ensure your code passes both `pnpm lint` and `pnpm format` before merging changes
+- Prefer using `biome check .` and `biome format --write .` for manual verification before merging changes
+- Always ensure your code is formatted and linted before merging changes
+- Use `pnpm prisma generate` to generate the Prisma client after making changes to the schema
+- Always run `pnpm prisma generate` after modifying the Prisma schema to keep the client up to date
+- Prefer running `pnpm prisma generate` before committing changes to ensure the client is up to date
+- Always run `pnpm prisma generate` before opening a pull request to ensure the client is up to date
+- Prefer running `pnpm prisma generate` before merging changes to ensure the client is up to date
+- Always run `pnpm prisma generate` before merging changes to ensure the client is up to date
+- Prefer running `pnpm prisma generate` after pulling changes to ensure the client is up to date
+- Always run `pnpm prisma generate` after pulling changes to ensure the client is up to date
+- Prefer running `pnpm prisma generate` after switching branches to ensure the client is up to date
+- Always run `pnpm prisma generate` after switching branches to ensure the client is up to date
