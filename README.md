@@ -38,7 +38,7 @@ Run TypeScript scripts with pnpm:
 | Lint                    | `pnpm lint`                                 | Runs Biome lint rules only (no formatter checks).                                                |
 | Check                   | `pnpm check`                                | Runs full Biome checks (lint + formatting).                                                      |
 | Format                  | `pnpm format`                               | Formats files in place using Biome.                                                              |
-| Generate Prisma client  | `pnpm db:generate`                          | Generates Prisma client code from `prisma/schema.prisma`.                                        |
+| Generate Prisma client  | `pnpm db:generate`                          | Generates Prisma client code to `generated/prisma` from `prisma/schema.prisma`.                  |
 | Sync DB schema          | `pnpm db:push`                              | Applies the Prisma schema to the SQLite database without creating migrations.                    |
 | Emit mailing list       | `pnpm emit:mailing-list -- "List Name" ...` | Reads the configured mailing list(s) and prints recipient names and addresses.                   |
 | Import adults           | `pnpm import:adults`                        | Parses `SYT_Nolachuckey_02.csv`, upserts members, and refreshes position links for those members |
