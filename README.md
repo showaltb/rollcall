@@ -23,8 +23,13 @@ pnpm db:generate
 pnpm db:push
 ```
 
-By default Prisma uses `file:./nolachuckey.db`. To override it, set
-`DATABASE_URL` before running Prisma commands or scripts.
+Create a `.env` file with your database URL:
+
+```sh
+DATABASE_URL="file:./db/nolachuckey.db"
+```
+
+Prisma and runtime scripts read `DATABASE_URL` from `.env`.
 
 ## Scripts
 

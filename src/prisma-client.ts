@@ -1,8 +1,14 @@
+import "dotenv/config"
 import { PrismaLibSql } from "@prisma/adapter-libsql"
 import { PrismaClient } from "../generated/prisma/client.js"
 
+const databaseUrl = process.env.DATABASE_URL
+if (!databaseUrl) {
+  throw new Error("DATABASE_URL must be set in the environment.")
+}
+
 const adapter = new PrismaLibSql({
-  url: process.env.DATABASE_URL ?? "file:./nolachuckey.db"
+  url: databaseUrl
 })
 
 export function createPrismaClient(): PrismaClient {
