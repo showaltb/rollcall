@@ -36,18 +36,20 @@ Prisma and runtime scripts read `DATABASE_URL` from `.env`.
 
 Run scripts with pnpm:
 
-| Script                  | Command                                     | Description                                                                          |
-| ----------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Development entry point | `pnpm dev`                                  | Runs `src/index.ts`.                                                                 |
-| Start                   | `pnpm start`                                | Runs the same entry point as `pnpm dev`.                                             |
-| Type check              | `pnpm typecheck`                            | Runs TypeScript without emitting files.                                              |
-| Lint                    | `pnpm lint`                                 | Runs Biome lint rules only (no formatter checks).                                    |
-| Check                   | `pnpm check`                                | Runs full Biome checks (lint + formatting).                                          |
-| Format                  | `pnpm format`                               | Formats files in place using Biome.                                                  |
-| Generate Prisma client  | `pnpm db:generate`                          | Generates Prisma client code to `generated/prisma` from `prisma/schema.prisma`.      |
-| Sync DB schema          | `pnpm db:push`                              | Applies the Prisma schema to the SQLite database without creating migrations.        |
-| Emit mailing list       | `pnpm emit:mailing-list -- "List Name" ...` | Reads the configured mailing list(s) and prints recipient names and addresses.       |
-| Import adults           | `pnpm import:adults`                        | Parses SYT csv file, upserts members, and refreshes position links for those members |
+| Script                 | Command                                     | Description                                                                          |
+| ---------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Web development server | `pnpm dev`                                  | Starts the responsive Rollcall web app on port 3000.                                 |
+| Web preview            | `pnpm start`                                | Builds and previews the web app on port 3000.                                        |
+| Web production build   | `pnpm web:build`                            | Creates the TanStack Start production build.                                         |
+| Unit tests             | `pnpm test`                                 | Runs the Vitest suite.                                                               |
+| Type check             | `pnpm typecheck`                            | Runs TypeScript without emitting files.                                              |
+| Lint                   | `pnpm lint`                                 | Runs Biome lint rules only (no formatter checks).                                    |
+| Check                  | `pnpm check`                                | Runs full Biome checks (lint + formatting).                                          |
+| Format                 | `pnpm format`                               | Formats files in place using Biome.                                                  |
+| Generate Prisma client | `pnpm db:generate`                          | Generates Prisma client code to `generated/prisma` from `prisma/schema.prisma`.      |
+| Sync DB schema         | `pnpm db:push`                              | Applies the Prisma schema to the SQLite database without creating migrations.        |
+| Emit mailing list      | `pnpm emit:mailing-list -- "List Name" ...` | Reads the configured mailing list(s) and prints recipient names and addresses.       |
+| Import adults          | `pnpm import:adults`                        | Parses SYT csv file, upserts members, and refreshes position links for those members |
 
 Multiple mailing lists can be selected at once:
 
