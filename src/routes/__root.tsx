@@ -1,9 +1,8 @@
-import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router"
-import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools"
 import { TanStackDevtools } from "@tanstack/react-devtools"
-
+import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router"
+import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools"
+import { AppSidebar } from "../components/app-sidebar.js"
 import appCss from "../styles.css?url"
-import { AppSidebar } from "../components/app-sidebar"
 
 export const Route = createRootRoute({
   head: () => ({
@@ -38,7 +37,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <body className="h-full">
         <div className="min-h-screen">
           <AppSidebar />
-          <main className="min-h-screen transition-[margin] duration-200 md:[margin-inline-start:var(--sidebar-width,16rem)]">
+          <main className="min-h-screen transition-[margin] duration-200 md:ms-(--sidebar-width,16rem)">
             {children}
           </main>
         </div>

@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { ArrowRight, ClipboardCheck, Mail, Users } from "lucide-react"
 
-import { Button } from "../components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card"
+import { Button } from "../components/ui/button.js"
+import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card.js"
 
 export const Route = createFileRoute("/")({ component: Home })
 

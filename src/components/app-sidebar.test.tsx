@@ -4,7 +4,7 @@ import "@testing-library/jest-dom/vitest"
 import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
-import { AppSidebar } from "./app-sidebar"
+import { AppSidebar } from "./app-sidebar.js"
 
 describe("AppSidebar", () => {
   it("allows the desktop sidebar to collapse and expand", () => {
