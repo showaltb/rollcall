@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdultsRouteImport } from './routes/adults'
+import { Route as MailingListExportRouteImport } from './routes/mailing-list-export'
+import { Route as MailingListsRouteImport } from './routes/mailing-lists'
+import { Route as PositionsRouteImport } from './routes/positions'
+import { Route as ReportsRouteImport } from './routes/reports'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdultsRoute = AdultsRouteImport.update({
+  id: '/adults',
+  path: '/adults',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MailingListExportRoute = MailingListExportRouteImport.update({
+  id: '/mailing-list-export',
+  path: '/mailing-list-export',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MailingListsRoute = MailingListsRouteImport.update({
+  id: '/mailing-lists',
+  path: '/mailing-lists',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PositionsRoute = PositionsRouteImport.update({
+  id: '/positions',
+  path: '/positions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/adults': typeof AdultsRoute
+  '/mailing-list-export': typeof MailingListExportRoute
+  '/mailing-lists': typeof MailingListsRoute
+  '/positions': typeof PositionsRoute
+  '/reports': typeof ReportsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/adults': typeof AdultsRoute
+  '/mailing-list-export': typeof MailingListExportRoute
+  '/mailing-lists': typeof MailingListsRoute
+  '/positions': typeof PositionsRoute
+  '/reports': typeof ReportsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/adults': typeof AdultsRoute
+  '/mailing-list-export': typeof MailingListExportRoute
+  '/mailing-lists': typeof MailingListsRoute
+  '/positions': typeof PositionsRoute
+  '/reports': typeof ReportsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/adults'
+    | '/mailing-list-export'
+    | '/mailing-lists'
+    | '/positions'
+    | '/reports'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/adults'
+    | '/mailing-list-export'
+    | '/mailing-lists'
+    | '/positions'
+    | '/reports'
+  id:
+    | '__root__'
+    | '/'
+    | '/adults'
+    | '/mailing-list-export'
+    | '/mailing-lists'
+    | '/positions'
+    | '/reports'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdultsRoute: typeof AdultsRoute
+  MailingListExportRoute: typeof MailingListExportRoute
+  MailingListsRoute: typeof MailingListsRoute
+  PositionsRoute: typeof PositionsRoute
+  ReportsRoute: typeof ReportsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/adults': {
+      id: '/adults'
+      path: '/adults'
+      fullPath: '/adults'
+      preLoaderRoute: typeof AdultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mailing-list-export': {
+      id: '/mailing-list-export'
+      path: '/mailing-list-export'
+      fullPath: '/mailing-list-export'
+      preLoaderRoute: typeof MailingListExportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mailing-lists': {
+      id: '/mailing-lists'
+      path: '/mailing-lists'
+      fullPath: '/mailing-lists'
+      preLoaderRoute: typeof MailingListsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/positions': {
+      id: '/positions'
+      path: '/positions'
+      fullPath: '/positions'
+      preLoaderRoute: typeof PositionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdultsRoute: AdultsRoute,
+  MailingListExportRoute: MailingListExportRoute,
+  MailingListsRoute: MailingListsRoute,
+  PositionsRoute: PositionsRoute,
+  ReportsRoute: ReportsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -27,3 +27,5 @@
 - Always run `pnpm prisma generate` after pulling changes to ensure the client is up to date
 - Prefer running `pnpm prisma generate` after switching branches to ensure the client is up to date
 - Always run `pnpm prisma generate` after switching branches to ensure the client is up to date
+- Use canonical Tailwind class names for styling elements
+- Always import modules in the correct order that biome expects: external modules first, then internal modules, then local modules

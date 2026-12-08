@@ -15,10 +15,14 @@ import { Button } from "./ui/button.js"
 
 const navigation = [
   { label: "Overview", href: "/", icon: LayoutDashboard, active: true },
+  { label: "Mailing list export", href: "/mailing-list-export", icon: Mail },
+  { label: "Reports", href: "/reports", icon: BarChart3 }
+]
+
+const dataManagementNavigation = [
   { label: "Adults", href: "/adults", icon: Users },
   { label: "Positions", href: "/positions", icon: ClipboardCheck },
-  { label: "Mailing lists", href: "/mailing-lists", icon: Mail },
-  { label: "Reports", href: "/reports", icon: BarChart3 }
+  { label: "Mailing lists", href: "/mailing-lists", icon: Mail }
 ]
 
 export function AppSidebar() {
@@ -122,8 +126,37 @@ export function AppSidebar() {
                 title={collapsed ? item.label : undefined}
                 className={cn(
                   "flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted-foreground no-underline hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-                  item.active &&
-                    "bg-sidebar-accent text-sidebar-accent-foreground",
+                  collapsed && "md:justify-center md:px-0"
+                )}
+              >
+                <Icon className="size-5 shrink-0" />
+                <span className={cn(collapsed && "md:hidden")}>
+                  {item.label}
+                </span>
+              </a>
+            )
+          })}
+
+          <div className={cn("px-3 pt-3", collapsed && "md:px-0")}>
+            <p
+              className={cn(
+                "text-xs font-semibold uppercase tracking-wide text-muted-foreground",
+                collapsed && "md:hidden"
+              )}
+            >
+              Data Management
+            </p>
+          </div>
+
+          {dataManagementNavigation.map((item) => {
+            const Icon = item.icon
+            return (
+              <a
+                key={item.label}
+                href={item.href}
+                title={collapsed ? item.label : undefined}
+                className={cn(
+                  "flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted-foreground no-underline hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
                   collapsed && "md:justify-center md:px-0"
                 )}
               >

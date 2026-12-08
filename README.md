@@ -32,6 +32,30 @@ pnpm db:push
 
 Prisma and runtime scripts read `DATABASE_URL` from `.env`.
 
+## Web admin pages
+
+The web app now includes editable table pages for:
+
+- Adults (`/adults`)
+- Positions (`/positions`)
+- Mailing lists (`/mailing-lists`)
+- Mailing list export (`/mailing-list-export`)
+
+Each page supports adding, editing, and deleting rows for its table, plus
+managing associations in join tables directly from the detail panel.
+
+Delete operations enforce referential integrity in the app layer: base rows
+cannot be deleted while referenced by join-table rows.
+
+The mailing list export page allows selecting one or more mailing lists and
+generating recipient addresses in email-client format, with editable output and
+a one-click copy action.
+
+The Reports page lists adults who are excluded from mailing list exports,
+including their names and email addresses.
+
+Adults can be marked to exclude them from every mailing list export.
+
 ## Scripts
 
 Run scripts with pnpm:

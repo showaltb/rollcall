@@ -9,6 +9,7 @@ datasource db {
 
 model Adult {
 	memberid                String          @id
+	excludeFromMailingLists Boolean         @default(false) @map("exclude_from_mailing_lists")
 	district                String?
 	unittype                String?
 	unitnumber              String?
@@ -38,7 +39,7 @@ model Adult {
 
 model Position {
 	id                  Int                   @id @default(autoincrement())
-	name                String                @unique
+	name                String                @unique(map: "sqlite_autoindex_positions_1")
 	adultPositions      AdultPosition[]
 	mailingListPositions MailingListPosition[]
 
@@ -57,7 +58,7 @@ model AdultPosition {
 
 model MailingList {
 	id                  Int                   @id @default(autoincrement())
-	name                String
+	name                String                @unique(map: "sqlite_autoindex_mailing_lists_1")
 	mailingListPositions MailingListPosition[]
 
 	@@map("mailing_lists")

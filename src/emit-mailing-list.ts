@@ -1,25 +1,10 @@
+import {
+  isAdultEligibleForMailingListExport,
+  normalizeEmail,
+  type Recipient,
+  toExportLines
+} from "./lib/mailing-list-export.js"
 import { createPrismaClient } from "./prisma-client.js"
-
-type Recipient = {
-  firstName: string
-  lastName: string
-  email: string
-}
-
-function normalizeEmail(email: string): string {
-  return email.trim().toLowerCase()
-}
-
-function formatRecipient(
-  firstName: string,
-  lastName: string,
-  email: string
-): string {
-  const fullName = `${firstName.trim()} ${lastName.trim()}`
-    .replace(/\s+/g, " ")
-    .trim()
-  return `"${fullName}" <${email}>`
-}
 
 async function main(): Promise<void> {
   const requestedLists = process.argv
@@ -59,7 +44,6 @@ async function main(): Promise<void> {
       process.exitCode = 1
       return
     }
-
     const linkedAdults = await prisma.adult.findMany({
       where: {
         emailaddress: { not: null },
@@ -80,11 +64,13 @@ async function main(): Promise<void> {
       select: {
         firstname: true,
         lastname: true,
-        emailaddress: true
+        emailaddress: true,
+        excludeFromMailingLists: true
       }
     })
 
     recipients = linkedAdults
+      .filter(isAdultEligibleForMailingListExport)
       .map((adult) => ({
         firstName: adult.firstname ?? "",
         lastName: adult.lastname ?? "",
@@ -95,30 +81,7 @@ async function main(): Promise<void> {
     await prisma.$disconnect()
   }
 
-  const uniqueRecipients = new Map<string, Recipient>()
-  for (const recipient of recipients) {
-    if (!uniqueRecipients.has(recipient.email)) {
-      uniqueRecipients.set(recipient.email, recipient)
-    }
-  }
-
-  const lines = [...uniqueRecipients.values()]
-    .sort((a, b) => {
-      const lastNameCompare = a.lastName.localeCompare(b.lastName)
-      if (lastNameCompare !== 0) {
-        return lastNameCompare
-      }
-
-      const firstNameCompare = a.firstName.localeCompare(b.firstName)
-      if (firstNameCompare !== 0) {
-        return firstNameCompare
-      }
-
-      return a.email.localeCompare(b.email)
-    })
-    .map((recipient) =>
-      formatRecipient(recipient.firstName, recipient.lastName, recipient.email)
-    )
+  const lines = toExportLines(recipients)
 
   for (const line of lines) {
     process.stdout.write(`${line}\n`)
