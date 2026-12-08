@@ -1,4 +1,5 @@
 import { createRouter as createTanStackRouter } from "@tanstack/react-router"
+import { NotFound } from "./components/not-found.js"
 import { routeTree } from "./routeTree.gen.js"
 
 export function getRouter() {
@@ -6,7 +7,8 @@ export function getRouter() {
     routeTree,
     scrollRestoration: true,
     defaultPreload: "intent",
-    defaultPreloadStaleTime: 0
+    defaultPreloadStaleTime: 0,
+    defaultNotFoundComponent: NotFound
   })
 
   return router
